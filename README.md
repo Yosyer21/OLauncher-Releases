@@ -6,18 +6,52 @@ This repository is the official public distribution channel for the project.
 
 ## Status
 
-- Current release line: Beta 0.6
-- Platform: Windows desktop
+- Current release: **0.8.1** (10 dic 2026)
+- Platforms: **Windows 10/11 (x64)** and **Linux** (`.deb`, `.rpm`, `.AppImage`)
 - Distribution model: installer builds and update metadata are published in GitHub Releases
-- Auto-update target: this repository is the release source used by the desktop updater
+- Update source: this repository is the intended release source for the desktop updater
+  (the in-app updater is still on the roadmap; for now updates are manual downloads)
 
 ## Downloads
 
-Use the Releases tab of this repository for:
+Latest: **https://github.com/Yosyer21/OLauncher-Releases/releases/latest**
 
-- the Windows installer
-- update metadata used by launcher auto-update
-- release notes for each published build
+| Platform | File |
+| --- | --- |
+| Windows 10/11 (x64) | `OLauncher_<version>_x64-setup.exe` (NSIS installer) |
+| Debian / Ubuntu / Mint | `OLauncher_<version>_amd64.deb` |
+| Fedora / openSUSE / RHEL | `OLauncher-<version>-1.x86_64.rpm` |
+| Any Linux (portable) | `OLauncher_<version>_amd64.AppImage` |
+
+```bash
+# Fedora / openSUSE
+sudo dnf install ./OLauncher-0.8.1-1.x86_64.rpm
+
+# Debian / Ubuntu / Mint
+sudo apt install ./OLauncher_0.8.1_amd64.deb
+
+# Any Linux, no install
+chmod +x OLauncher_0.8.1_amd64.AppImage && ./OLauncher_0.8.1_amd64.AppImage
+```
+
+Every release ships a `SHA256SUMS.txt`:
+
+```bash
+sha256sum -c SHA256SUMS.txt --ignore-missing
+```
+
+### Known issues
+
+- **0.8.0**: modded instances (Fabric / Forge / NeoForge) failed to start — the
+  launcher built the classpath with `versions/<loader-id>/<loader-id>.jar`, a file
+  those loaders never create. **Fixed in 0.8.1**; please use 0.8.1 or newer.
+
+## Requirements
+
+- **Java 21+** installed, or let the launcher manage the runtime for you.
+- **Windows 10/11 (x64)** with WebView2 (bundled in Windows 11).
+- **Linux** with glibc 2.31+ (Ubuntu 20.04 or newer) and `libwebkit2gtk-4.1` +
+  `libgtk-3` (declared by the `.deb` / `.rpm`, resolved by `dnf` / `apt`).
 
 ## Project Goals
 
@@ -30,7 +64,7 @@ The current direction of the project is centered on:
 - Fabric, Forge, and NeoForge support
 - mod and modpack management without cluttering the main experience
 - practical diagnostics, logs, backups, and maintenance tools
-- a Windows-first desktop experience with automatic updates
+- a desktop-first experience on Windows and Linux
 - a clean and responsive user interface
 
 ## Current Capabilities
@@ -55,7 +89,7 @@ The launcher currently includes these major features:
 - live Minecraft process monitoring
 - system notifications
 - command palette and global keyboard shortcuts
-- packaged auto-update through GitHub Releases
+- release distribution through GitHub Releases (in-app auto-update: planned)
 
 ## Experience Overview
 
@@ -70,7 +104,7 @@ OLauncher is structured around a few main areas:
 
 ## Current Scope
 
-The current public release line is focused on Windows desktop support.
+The current public release line ships for **Windows desktop** and **Linux**.
 
 The project is designed around:
 
